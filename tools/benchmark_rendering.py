@@ -96,7 +96,7 @@ def main():
     p = argparse.ArgumentParser(description="Measure Qt drawing and frame paths without editing user projects")
     p.add_argument("--large", action="store_true", help="Use a more demanding 1920x1080 scene")
     args = p.parse_args()
-    QApplication.instance() or QApplication(sys.argv[:1])
+    app = QApplication.instance() or QApplication(sys.argv[:1])
     width, height, layers, frames = (1920, 1080, 4, 12) if args.large else (1200, 800, 3, 12)
     results = {
         "benchmark": "LAS v0.42 rendering baseline 1",
